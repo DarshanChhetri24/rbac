@@ -1,0 +1,20 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<div class="container mt-5 text-center">
+
+    <div class="card shadow-sm p-4">
+
+        <h4 class="text-warning">⏳ Access Pending</h4>
+
+        <p class="mt-3">{{ message }}</p>
+
+        <a href="/login/" class="btn btn-danger mt-3">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

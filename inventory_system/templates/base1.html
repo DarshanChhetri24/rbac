@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>RBAC Inventory Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons (VERY IMPORTANT 🔥) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom Style -->
+    <style>
+        body {
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+        }
+
+        .card {
+            border-radius: 12px;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+        }
+
+        /* Hover effect for dashboard cards */
+        .hover-shadow {
+            transition: 0.2s ease;
+        }
+
+        .hover-shadow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<style>
+    .glass-navbar {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 1000;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+        letter-spacing: 0.5px;
+    }
+
+    .nav-link {
+        transition: 0.2s ease;
+    }
+
+    .nav-link:hover {
+        color: #0dcaf0 !important;
+    }
+
+    .dropdown-menu {
+        position: absolute !important;
+        right: 0 !important;
+        left: auto !important;
+        min-width: 200px;
+        z-index: 9999 !important;
+    }
+</style>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <nav class="navbar navbar-expand-lg navbar-dark glass-navbar px-4">
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold" href="/dashboard/">
+            <i class="bi bi-box-seam me-2"></i>RBAC Inventory Management System
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse position-relative" id="navbarNav">
+
+            <!-- Right side -->
+            <ul class="navbar-nav ms-auto">
+                <a href=" {% url 'dashboard' %}" class="nav-link">
+                    <i class="bi bi-house-door me-1" style="font-size: 21px;">
+
+                    </i>
+                </a>
+                <!-- Profile Dropdown -->
+                <li class="nav-item dropdown position-relative">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button"
+                        data-bs-toggle="dropdown">
+
+                        <i class="bi bi-person-circle fs-5"></i>
+                        <span>{{ user.username }}</span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li class="dropdown-item-text">
+                            <strong>{{ user.get_full_name|default:user.username }}</strong><br>
+                            <small class="text-muted">{{ role }}</small>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <a href="{% url 'login' %}" class="dropdown-item text-danger">
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+
+    </nav>
+
+    <div class="container mt-4">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
+<script>
+    window.history.forward();
+    function noBack() {
+        window.history.forward();
+    }
+
+</script>

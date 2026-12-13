@@ -1,0 +1,45 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3>📄 My Resource Requests</h3>
+
+    {% if not requests %}
+    <p class="text-muted">No requests yet</p>
+    {% else %}
+
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Resource</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.resource.name }}</td>
+                <td>{{ r.quantity }}</td>
+                <td>
+                    {% if r.status == "Pending" %}
+                    <span class="badge bg-warning">Pending</span>
+                    {% elif r.status == "Approved" %}
+                    <span class="badge bg-success">Approved</span>
+                    {% else %}
+                    <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </td>
+                <td>{{ r.requested_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

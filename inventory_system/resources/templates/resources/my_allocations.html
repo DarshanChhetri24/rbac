@@ -1,0 +1,47 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <br><br><br>
+    <h3>📦 My Allocated Resources</h3>
+
+    {% if not allocations %}
+        <p class="text-muted">No resources allocated yet</p>
+    {% else %}
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body p-0">
+
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Resource</th>
+                        <th>Quantity</th>
+                        <th>Date Allocated</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for a in allocations %}
+                    <tr>
+                        <td><strong>{{ a.resource.name }}</strong></td>
+                        <td>
+                            <span class="badge bg-success">
+                                {{ a.quantity }}
+                            </span>
+                        </td>
+                        <td>{{ a.allocated_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

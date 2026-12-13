@@ -1,0 +1,111 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>📥 Resource Requests</h3>
+        <span class="badge bg-dark">
+            Total: {{ requests|length }}
+        </span>
+    </div>
+
+    <!-- Empty State -->
+    {% if not requests %}
+        <div class="text-center mt-5">
+            <h5>No requests found</h5>
+            <p class="text-muted">All staff requests will appear here</p>
+        </div>
+    {% else %}
+
+    <!-- Requests Table -->
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Resource</th>
+                            <th>User</th>
+                            <th>Qty</th>
+                            <th>Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+
+                            <!-- Resource -->
+                            <td>
+                                <strong>{{ req.resource.name }}</strong>
+                            </td>
+
+                            <!-- User -->
+                            <td>{{ req.requested_by.username }}</td>
+
+                            <!-- Quantity -->
+                            <td>
+                                <span class="badge bg-secondary">
+                                    {{ req.quantity }}
+                                </span>
+                            </td>
+
+                            <!-- Status -->
+                            <td>
+                                {% if req.status == "Pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif req.status == "Approved" %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Actions -->
+                            <td class="text-center">
+
+                                {% if req.status == "Pending" %}
+                                <form method="POST" action="{% url 'handle_request' %}" class="d-flex justify-content-center gap-2">
+                                    {% csrf_token %}
+
+                                    <!-- ✅ IMPORTANT FIX -->
+                                    <input type="hidden" name="req_id" value="{{ req.id }}">
+
+                                    <button type="submit" name="action" value="approve"
+                                        class="btn btn-sm btn-success"
+                                        onclick="return confirm('Approve this request?')">
+                                        ✔
+                                    </button>
+
+                                    <button type="submit" name="action" value="reject"
+                                        class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Reject this request?')">
+                                        ✖
+                                    </button>
+                                </form>
+                                {% else %}
+                                    <span class="text-muted">—</span>
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

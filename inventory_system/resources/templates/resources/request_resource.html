@@ -1,0 +1,43 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h4 class="mb-3">Request Resource</h4>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- SELECT RESOURCE -->
+            <div class="mb-3">
+                <label>Select Resource</label>
+                <select name="resource_id" class="form-control" required>
+                    {% for r in resources %}
+                    <option value="{{ r.id }}">
+                        {{ r.name }} (Available: {{ r.quantity }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- QUANTITY -->
+            <div class="mb-3">
+                <label>Enter Quantity</label>
+                <input type="number" name="quantity" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Submit Request
+            </button>
+
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

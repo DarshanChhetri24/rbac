@@ -1,0 +1,65 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="mb-3">📦 Request Stock</h3>
+    <!-- INSIGHT BOX -->
+
+    <div class="alert alert-info">
+        <strong>Tip:</strong> Check low stock items below before requesting.
+    </div>
+
+    <!-- LOW STOCK WARNING -->
+    <div class="mb-4">
+        <h5>⚠ Low Stock Resources</h5>
+
+        {% if resources %}
+        <ul class="list-group">
+            {% for r in resources %}
+            {% if r.quantity < 5 %} <li class="list-group-item d-flex justify-content-between">
+                {{ r.name }}
+                <span class="badge bg-danger">Low ({{ r.quantity }})</span>
+                </li>
+                {% endif %}
+                {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted">No resources available</p>
+        {% endif %}
+    </div>
+
+    <!-- REQUEST FORM -->
+    <div class="card shadow-sm p-3">
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- SELECT RESOURCE -->
+            <div class="mb-3">
+                <label>Select Resource</label>
+                <select name="resource_id" class="form-control" required>
+                    {% for r in resources %}
+                    <option value="{{ r.id }}">
+                        {{ r.name }} (Available: {{ r.quantity }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- QUANTITY -->
+            <div class="mb-3">
+                <label>Enter Quantity</label>
+                <input type="number" name="quantity" class="form-control" required>
+            </div>
+
+            <button class="btn btn-primary">
+                Send Request
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

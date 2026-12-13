@@ -1,0 +1,64 @@
+{% extends "base1.html" %}
+
+{% block content %}
+{% if role == "Manager" %}
+<div class="container mt-4">
+    <h5 class="mt-4">📊 Resource Allocation Tracking</h5>
+    <!-- SEARCH BAR -->
+    <form method="GET" class="mb-3 d-flex">
+
+        <input type="text" name="search" value="{{ search_query }}" class="form-control me-2"
+            placeholder="Search by user or resource...">
+
+        <button class="btn btn-primary">Search</button>
+
+    </form>
+    <a href="{% url 'allocations_history' %}" class="btn btn-outline-secondary ms-2">
+        Clear
+    </a>
+    <div class="card shadow-sm mt-3">
+        <div class="card-body p-0">
+
+            <table class="table table-hover mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>User</th>
+                        <th>Resource</th>
+                        <th>Quantity</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for a in allocation_details %}
+                    <tr>
+                        <td>
+                            <strong>{{ a.user.username }}</strong>
+                        </td>
+
+                        <td>{{ a.resource.name }}</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                {{ a.quantity }}
+                            </span>
+                        </td>
+
+                        <td>{{ a.allocated_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>
+{% endif %}
+{% if not allocation_details %}
+<p class="text-muted mt-3">No allocations found.</p>
+
+{% endif %}
+
+{% endblock %}

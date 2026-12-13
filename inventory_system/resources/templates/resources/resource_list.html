@@ -1,0 +1,97 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3>📦 Resources</h3>
+
+    <!-- STAFF VIEW -->
+    {% if role == "Staff" %}
+
+    <div class="card shadow-sm mt-2">
+        <div class="card-body">
+            <h5>Available Resources</h5>
+
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Available Quantity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for r in available_resources %}
+                    <tr>
+                        <td>{{ r.name }}</td>
+                        <td>{{ r.quantity }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    {% endif %}
+
+    <!-- MANAGER VIEW -->
+    {% if role == "Manager" %}
+
+    <!-- Available -->
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+            <h5>🟢 Available Resources</h5>
+
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Available Quantity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for r in available_resources %}
+                    <tr>
+                        <td>{{ r.name }}</td>
+                        <td>{{ r.quantity }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- Allocated -->
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h5>🔴 Allocated Resources</h5>
+
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Allocated Quantity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for r in allocated_resources %}
+                    <tr>
+                        <td>{{ r.name }}</td>
+                        <td>{{ r.quantity }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

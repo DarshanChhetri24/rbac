@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4" style="overflow:visible;">
+
+    <!-- Title -->
+    <h4>
+        {% if role == "Staff" %}
+        👤 Staff Dashboard
+        {% else %}
+        👨‍💼 Manager Dashboard
+        {% endif %}
+    </h4>
+
+    <!-- Welcome -->
+    <h3 class="mt-2">Welcome, {{ user.username }}</h3>
+
+    <p class="text-muted">
+        Employee ID: <strong>{{ employee_id }}</strong> |
+        Role: <strong>{{ role }}</strong>
+    </p>
+
+    <hr>
+
+    <!-- CARDS -->
+    <div class="row">
+
+        <!-- Total Quantity -->
+        <div class="col-md-3">
+            <div class="card text-bg-primary mb-3">
+                <div class="card-body">
+                    <h6>Total Quantity</h6>
+                    <h3>{{ total_quantity }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resource Types -->
+        <div class="col-md-3">
+            <div class="card text-bg-info mb-3">
+                <div class="card-body">
+                    <h6>Resource Types</h6>
+                    <h3>{{ total_types }}</h3>
+                </div>
+            </div>
+        </div>
+        {% if role == "Staff" %}
+        <!-- My Allocations -->
+        <div class="col-md-3">
+            <div class="card text-bg-success mb-3">
+                <div class="card-body">
+                    <h6>My Allocations</h6>
+                    <h3>{{ my_allocations }}</h3>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% if role == "Manager" %}
+        <!-- Pending Requests -->
+        <div class="col-md-3">
+            <div class="card text-bg-danger mb-3">
+                <div class="card-body">
+                    <h6>Pending Requests</h6>
+                    <h3>{{ pending_requests }}</h3>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- ACTION PANEL -->
+    <div class="mt-4">
+
+        <!-- ACTIONS -->
+        <!-- STAFF ACTIONS -->
+        {% if role == "Staff" %}
+
+        <h6 class="text-muted mb-3">⚡ Actions</h6>
+
+        <div class="row g-3">
+
+            <!-- View Resources -->
+            <div class="col-lg-3 col-md-6">
+                <a href="{% url 'resource_list' %}" class="text-decoration-none">
+                    <div class="card shadow-sm text-center p-4 hover-shadow h-100">
+                        <i class="bi bi-box-seam" style="font-size: 28px;"></i>
+                        <div class="mt-2 fw-semibold">View Resources</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Request Resource -->
+            <div class="col-lg-3 col-md-6">
+                <a href="{% url 'request_resource' %}" class="text-decoration-none">
+                    <div class="card shadow-sm text-center p-4 hover-shadow h-100">
+                        <i class="bi bi-plus-square" style="font-size: 28px;"></i>
+                        <div class="mt-2 fw-semibold">Request Resource</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        {% endif %}
+        {% if role == "Manager" %}
+        <h6 class="text-muted mb-3">⚡ Actions</h6>
+
+        <div class="row g-3">
+            <div class="col-lg-3 col-md-6">
+                <a href="{% url 'resource_list' %}" class="text-decoration-none">
+                    <div class="card shadow-sm text-center p-4 hover-shadow h-100">
+                        <i class="bi bi-box-seam" style="font-size: 28px;"></i>
+                        <div class="mt-2 fw-semibold">View Resources</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Manage Requests -->
+            <div class="col-lg-3 col-md-6">
+                <a href="{% url 'review_requests' %}" class="text-decoration-none">
+                    <div class="card shadow-sm text-center p-4 hover-shadow h-100">
+                        <i class="bi bi-clipboard-check" style="font-size: 28px;"></i>
+                        <div class="mt-2 fw-semibold">Manage Requests</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Request Stock -->
+            <div class="col-lg-3 col-md-6">
+                <a href="{% url 'request_store' %}" class="text-decoration-none">
+                    <div class="card shadow-sm text-center p-4 hover-shadow h-100">
+                        <i class="bi bi-arrow-down-square" style="font-size: 28px;"></i>
+                        <div class="mt-2 fw-semibold">Request Stock</div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+        {% endif %}
+        <br>
+        <!-- HISTORY -->
+        <h6 class="text-muted mb-2">📊 History & Tracking</h6>
+        <div class="row g-3">
+
+            {% if role == "Staff" %}
+
+            <!-- My Requests -->
+            <div class="col-md-3">
+                <a href="{% url 'my_requests' %}" class="text-decoration-none">
+                    <div class="card shadow-sm text-center p-3 hover-shadow">
+                        <div style="font-size: 24px;">📝</div>
+                        <div class="mt-2">My Requests</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- My Allocations -->
+            <div class="col-md-3">
+                <a href="{% url 'my_allocations' %}" class="text-decoration-none">
+                    <div class="card shadow-sm text-center p-3 hover-shadow">
+                        <div style="font-size: 24px;">📦</div>
+                        <div class="mt-2">My Allocations</div>
+                    </div>
+                </a>
+            </div>
+
+            {% endif %}
+
+            {% if role == "Manager" %}
+
+            <!-- Stock History -->
+            <div class="col-md-3">
+                <a href="{% url 'my_store_requests' %}" class="text-decoration-none">
+                    <div class="card shadow-sm text-center p-3 hover-shadow">
+                        <div style="font-size: 24px;">📜</div>
+                        <div class="mt-2">Stock Request History</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Allocation Tracking -->
+            <div class="col-md-3">
+                <a href="{% url 'allocations_history' %}" class="text-decoration-none">
+                    <div class="card shadow-sm text-center p-3 hover-shadow">
+                        <div style="font-size: 24px;">📊</div>
+                        <div class="mt-2">Allocation Tracking</div>
+                    </div>
+                </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+        {% endblock %}
